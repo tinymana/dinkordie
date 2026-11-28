@@ -10,6 +10,7 @@ createServer(async (req, res) => {
   if (p.endsWith('/')) p += 'index.html';
   const file = join(root, p);
   if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
-  try { res.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' }).end(await readFile(file)); }
-  catch { res.writeHead(404).end('Not found'); }
+  let body;
+  try { body = await readFile(file); } catch { res.writeHead(404).end('Not found'); return; }
+  res.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' }).end(body);
 }).listen(port, () => console.log(`http://localhost:${port}`));

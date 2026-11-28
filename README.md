@@ -29,7 +29,11 @@ Press a shot button before the ball arrives; hold it to charge. Hold a direction
 
 ## Hosting
 
-The site is static. Build command `npm run build`, output directory `dist`. The landing page is `dist/index.html` and the game is at `dist/play/`. `site/_headers` is read by Cloudflare Pages and Netlify.
+The site is published to GitHub Pages at https://tinymana.github.io/dinkordie/ by `.github/workflows/pages.yml`, which runs the tests, builds, and deploys `dist/` on every push to `main`. The landing page is `dist/index.html` and the game is at `dist/play/`.
+
+One-time setup: in the repository on GitHub, Settings, Pages, set **Source** to **GitHub Actions**. Until that is set, Pages serves the unbuilt source and the game will not start.
+
+Opening the HTML files directly from disk will not work; use `npm run preview`.
 
 ## Version tracking
 

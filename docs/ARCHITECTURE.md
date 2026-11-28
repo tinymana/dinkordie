@@ -11,7 +11,7 @@
 | Audio | Web Audio API | Placeholder synthesized tones in Phase 1 |
 | Build and tests | Vite, Vitest | |
 | Backend | Supabase | From Phase 3. No backend before then |
-| Hosting | Static host | `npm run build` produces `dist/`. Host not yet chosen (see DECISIONS.md) |
+| Hosting | GitHub Pages | `.github/workflows/pages.yml` builds and publishes `dist/` on every push to `main` |
 
 ## Layers
 

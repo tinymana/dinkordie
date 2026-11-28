@@ -2,15 +2,45 @@
   "_howto": "Newest first. Add an entry at the top of notes each time an update ships; keep version in step with package.json and docs/CHANGELOG.md. tag: new | improved | fixed. roadmap status: done | now | next.",
   "notes": [
     {
+      "version": "0.1.1",
+      "date": "2026-11-27",
+      "title": "The site now builds itself",
+      "items": [
+        {
+          "tag": "fixed",
+          "text": "The live site was showing the game's unbuilt source page, so Play did nothing. The site is now built and published automatically on every update."
+        },
+        {
+          "tag": "improved",
+          "text": "If the game fails to load, the menu says so."
+        }
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-11-27",
       "title": "First playable court",
       "items": [
-        { "tag": "new", "text": "A full singles game against a CPU opponent: serve, drive, dink, drop, lob, volley and smash, with topspin and slice." },
-        { "tag": "new", "text": "Real rules: the kitchen, the double-bounce rule, diagonal serves, side-out scoring and win by two. Games to 7, 11 or 15." },
-        { "tag": "new", "text": "Three opponents (The Banger, Dink Master, The Wall) at three skill levels. They get tougher through reactions and judgement, not speed." },
-        { "tag": "new", "text": "Keyboard and controller support. Hold a shot button to charge; hold a direction to aim." },
-        { "tag": "new", "text": "Placeholder block figures and beeps for now. Characters, commentary and momentum come in Phase 2." }
+        {
+          "tag": "new",
+          "text": "A full singles game against a CPU opponent: serve, drive, dink, drop, lob, volley and smash, with topspin and slice."
+        },
+        {
+          "tag": "new",
+          "text": "Real rules: the kitchen, the double-bounce rule, diagonal serves, side-out scoring and win by two. Games to 7, 11 or 15."
+        },
+        {
+          "tag": "new",
+          "text": "Three opponents (The Banger, Dink Master, The Wall) at three skill levels. They get tougher through reactions and judgement, not speed."
+        },
+        {
+          "tag": "new",
+          "text": "Keyboard and controller support. Hold a shot button to charge; hold a direction to aim."
+        },
+        {
+          "tag": "new",
+          "text": "Placeholder block figures and beeps for now. Characters, commentary and momentum come in Phase 2."
+        }
       ]
     },
     {
@@ -18,18 +48,59 @@
       "date": "2026-11-27",
       "title": "Dink or Die kicks off",
       "items": [
-        { "tag": "new", "text": "The project has a name, a title screen and a plan: a pure arcade pickleball game with a deep competitive career." },
-        { "tag": "new", "text": "This site, where every update will be logged." }
+        {
+          "tag": "new",
+          "text": "The project has a name, a title screen and a plan: a pure arcade pickleball game with a deep competitive career."
+        },
+        {
+          "tag": "new",
+          "text": "This site, where every update will be logged."
+        }
       ]
     }
   ],
   "roadmap": [
-    { "phase": 1, "status": "now", "title": "Gameplay engine", "text": "One court, real rules, a CPU opponent. Not finished until the rally is fun." },
-    { "phase": 2, "status": "next", "title": "Arcade presentation", "text": "Characters, animation, player cards, commentary, Heating Up and On Fire, replays." },
-    { "phase": 3, "status": "next", "title": "Career", "text": "Create-a-player, name and PIN, attribute points, the opponent ladder and division champions." },
-    { "phase": 4, "status": "next", "title": "World Tour", "text": "Tournaments, world rankings, training minigames, venues, rivals and legends." },
-    { "phase": 5, "status": "next", "title": "Doubles", "text": "Doubles play, CPU partners and doubles rankings." },
-    { "phase": 6, "status": "next", "title": "Multiplayer dynasty", "text": "Private matches with friends, seasons, records and a Hall of Fame." },
-    { "phase": 7, "status": "next", "title": "Polish and expansion", "text": "More opponents, courts, cosmetics and secrets." }
+    {
+      "phase": 1,
+      "status": "now",
+      "title": "Gameplay engine",
+      "text": "One court, real rules, a CPU opponent. Not finished until the rally is fun."
+    },
+    {
+      "phase": 2,
+      "status": "next",
+      "title": "Arcade presentation",
+      "text": "Characters, animation, player cards, commentary, Heating Up and On Fire, replays."
+    },
+    {
+      "phase": 3,
+      "status": "next",
+      "title": "Career",
+      "text": "Create-a-player, name and PIN, attribute points, the opponent ladder and division champions."
+    },
+    {
+      "phase": 4,
+      "status": "next",
+      "title": "World Tour",
+      "text": "Tournaments, world rankings, training minigames, venues, rivals and legends."
+    },
+    {
+      "phase": 5,
+      "status": "next",
+      "title": "Doubles",
+      "text": "Doubles play, CPU partners and doubles rankings."
+    },
+    {
+      "phase": 6,
+      "status": "next",
+      "title": "Multiplayer dynasty",
+      "text": "Private matches with friends, seasons, records and a Hall of Fame."
+    },
+    {
+      "phase": 7,
+      "status": "next",
+      "title": "Polish and expansion",
+      "text": "More opponents, courts, cosmetics and secrets."
+    }
   ]
 }

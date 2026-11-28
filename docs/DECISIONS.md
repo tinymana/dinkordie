@@ -12,7 +12,7 @@ Newest first. Approved by the creative director unless marked open.
 | 4 | Stack | TypeScript, Three.js, React, Web Audio, Vite, Vitest. Supabase from Phase 3 |
 | 5 | Controls | Drive, soft shot, lob, one modifier. Aim by direction. Hold to charge |
 | 6 | Match format | Side-out scoring, win by two. Quick 7, Standard 11, Championship 15. Single game by default, best of three in tournaments |
-| 7 | Hosting | Not Vercel's free plan. Either the same static host as the Ryan's Road site or Vercel Pro. **Open: which one** |
+| 7 | Hosting | GitHub Pages at tinymana.github.io/dinkordie (chosen by the creative director), built by GitHub Actions |
 | 8 | Repository | github.com/tinymana/dinkordie, pushing to `main` |
 | 9 | Website | Version-tracking site modelled on the Ryan's Road site |
 
@@ -28,7 +28,6 @@ Newest first. Approved by the creative director unless marked open.
 
 | Item | Needed by |
 | --- | --- |
-| Which host | Before the site goes live |
 | Final art and announcer voice sources | Phase 2 |
 | Momentum triggers and bonuses | Phase 2 |
 | Attribute numbers | Phase 3 |

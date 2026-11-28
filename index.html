@@ -19,7 +19,7 @@
         <h1>DINK <span>OR</span> DIE</h1>
         <p class="tag">Rule the Kitchen · Phase 1 prototype</p>
         <div class="row" id="styles"></div>
-        <p class="blurb" id="blurb"></p>
+        <p class="blurb" id="blurb">Loading…</p>
         <div class="row" id="skills"></div>
         <div class="row" id="targets"></div>
         <button id="start" class="big">Play</button>
@@ -27,5 +27,11 @@
       </div>
     </div>
     <script type="module" src="./src/game/main.ts"></script>
+    <script>
+      // If the game code never arrives, say so instead of showing a dead Play button.
+      setTimeout(function () {
+        if (!window.dod) document.getElementById('blurb').textContent = 'The game did not load. Try reloading. If you opened this file directly, run it through a web server instead (see the README).';
+      }, 4000);
+    </script>
   </body>
 </html>
