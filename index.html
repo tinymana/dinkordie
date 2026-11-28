@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dink or Die: Phase 1 prototype</title>
+    <link rel="stylesheet" href="./src/game/game.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="view"></canvas>
+      <div id="hud">
+        <div id="board"></div>
+        <div id="callout"></div>
+        <div id="streak"></div>
+        <div id="hint">Move: WASD / arrows · Drive: J · Soft: K · Lob: L · Spin: Shift · Hold a direction to aim · M mute · Esc menu</div>
+      </div>
+      <div id="menu">
+        <h1>DINK <span>OR</span> DIE</h1>
+        <p class="tag">Rule the Kitchen · Phase 1 prototype</p>
+        <div class="row" id="styles"></div>
+        <p class="blurb" id="blurb"></p>
+        <div class="row" id="skills"></div>
+        <div class="row" id="targets"></div>
+        <button id="start" class="big">Play</button>
+        <p class="fine">Placeholder block figures and sounds. Real characters, commentary and momentum arrive in Phase 2.</p>
+      </div>
+    </div>
+    <script type="module" src="./src/game/main.ts"></script>
+  </body>
+</html>

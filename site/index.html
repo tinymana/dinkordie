@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dink or Die: Rule the Kitchen. A retro arcade pickleball game</title>
+    <meta name="description" content="Real pickleball, ridiculous arcade personality. Create your player, beat the competition, climb the rankings. In development by Tiny Mana Studios." />
+    <meta property="og:title" content="Dink or Die: Rule the Kitchen" />
+    <meta property="og:description" content="A retro arcade pickleball game. Play the prototype free in your browser." />
+    <meta name="theme-color" content="#3a1466" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="assets/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-logo" href="#top">Dink <span>or</span> Die</a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#notes">Dev notes</a>
+        <a class="btn small" href="play/">Play prototype</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img class="hero-art" src="assets/title_screen.webp" alt="Dink or Die title screen: two players celebrate in front of a floodlit pickleball stadium at sunset" />
+        <div class="hero-cta">
+          <a class="btn big" href="play/">▶ Play prototype</a>
+          <button class="btn big alt" id="play-here">Play here</button>
+          <p class="hero-sub">Early prototype · Free in your browser · Keyboard or controller</p>
+          <p class="hero-version" id="latest-version"></p>
+        </div>
+      </section>
+
+      <section id="play" class="panel game-panel" hidden>
+        <div class="game-bar">
+          <strong>Dink or Die</strong>
+          <span class="spacer"></span>
+          <button class="btn small" id="fullscreen">⛶ Full screen</button>
+          <a class="btn small alt" href="play/">Open on its own page</a>
+          <button class="btn small alt" id="close-game">✕ Close</button>
+        </div>
+        <div class="game-frame"></div>
+        <p class="fineprint">Tip: click the game once so it can hear your keyboard. Press M to mute.</p>
+      </section>
+
+      <section id="features" class="features">
+        <h2 class="section-title">Real pickleball. Ridiculous personality.</h2>
+        <div class="feature-grid">
+          <article class="panel feature">
+            <img src="assets/shot_court.webp" alt="Prototype court with two block-figure players and a scoreboard" loading="lazy" />
+            <h3>Real pickleball <span class="pill live">Playable now</span></h3>
+            <p>The kitchen, the double-bounce rule and side-out scoring shape every rally. Three buttons: drive, soft shot, lob. Timing and position decide the rest.</p>
+          </article>
+          <article class="panel feature">
+            <h3>Arcade personality <span class="pill">Phase 2</span></h3>
+            <p>Big characters, attribute dots, a loud announcer, Heating Up and On Fire. Somebody call the fire department.</p>
+          </article>
+          <article class="panel feature">
+            <h3>World Tour career <span class="pill">Phases 3 and 4</span></h3>
+            <p>Create your player with a name and PIN. Earn attribute points, beat division champions and climb from Rookie to World Class against 100 rivals.</p>
+          </article>
+          <article class="panel feature">
+            <h3>Your dynasty <span class="pill">Phase 6</span></h3>
+            <p>Play friends with a session code. Keep head-to-head records, seasons and a Hall of Fame for your group.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="roadmap" class="notes">
+        <h2 class="section-title">Roadmap</h2>
+        <p class="notes-sub">Seven phases. Each one ships here when it is ready.</p>
+        <ol id="roadmap-list" class="roadmap"></ol>
+      </section>
+
+      <section id="notes" class="notes">
+        <h2 class="section-title">Dev notes</h2>
+        <p class="notes-sub">What changed, newest first.</p>
+        <div id="notes-list" class="notes-list"><p class="fineprint">Loading…</p></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Dink or Die is an original game in development by Tiny Mana Studios.</p>
+      <p>All players, tours, ratings and brands in the game are fictional.</p>
+    </footer>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>

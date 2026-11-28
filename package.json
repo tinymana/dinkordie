@@ -1,0 +1,23 @@
+{
+  "name": "dinkordie",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dink or Die: Rule the Kitchen. An arcade pickleball game by Tiny Mana Studios.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/assemble-site.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}
