@@ -1,6 +1,9 @@
 // Phase 1 presentation: draws the engine's state with Three.js and feeds it input.
 // Nothing here decides gameplay; the engine in src/engine does.
+/// <reference types="vite/client" />
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { COURT_HALF_L, COURT_HALF_W, DT, KITCHEN, NET_HALF_W, NET_H_CENTER, NET_H_POST } from '../engine/court';
 import { Controller, SKILLS, STYLES, makeBrain, makeCpu } from '../engine/cpu';
 import { Input, MatchEvent, MatchState, PlayerDef, createMatch, sideOf, stepMatch } from '../engine/match';
@@ -71,19 +74,24 @@ for (let row = 0; row < 5; row++) for (let i = 0; i < 40; i++) {
 }
 for (const s of [-1, 1]) { box(0.6, 34, 0.6, 0x5a5a78, s * 30, 17, -38); box(7, 4, 1, 0xfff6c8, s * 30, 35, -38).material = new THREE.MeshBasicMaterial({ color: 0xfff6c8 }); }
 
-// Block-figure players: big head, big paddle, so they read from the high camera.
-interface Figure { g: THREE.Group; arm: THREE.Group; glow: THREE.Mesh }
+// Players. Each starts as a block figure; if the character model loads, it
+// replaces the blocks. The model has a skeleton but no animation clips, so
+// running and swinging are posed in code from the engine's state.
+interface BoneRef { bone: THREE.Bone; restLocal: THREE.Quaternion; restWorld: THREE.Quaternion; restWorldInv: THREE.Quaternion }
+interface Rig { bones: Record<string, BoneRef>; paddle: THREE.Group; sw: number; phase: number }
+interface Figure { g: THREE.Group; blocks: THREE.Group; arm: THREE.Group; glow: THREE.Mesh; rig: Rig | null }
 function makeFigure(shirt: number, shorts: number, skin: number, hair: number, facing: number): Figure {
-  const g = new THREE.Group();
-  for (const s of [-1, 1]) box(0.55, 2.4, 0.6, skin, s * 0.42, 1.2, 0, g);
-  box(1.5, 0.9, 0.9, shorts, 0, 2.5, 0, g);
-  box(1.7, 2, 1, shirt, 0, 3.8, 0, g);
+  const g = new THREE.Group(), bg = new THREE.Group();
+  g.add(bg);
+  for (const s of [-1, 1]) box(0.55, 2.4, 0.6, skin, s * 0.42, 1.2, 0, bg);
+  box(1.5, 0.9, 0.9, shorts, 0, 2.5, 0, bg);
+  box(1.7, 2, 1, shirt, 0, 3.8, 0, bg);
   const head = new THREE.Mesh(new THREE.SphereGeometry(1.05, 10, 8), mat(skin));
-  head.position.set(0, 5.75, 0); g.add(head);
-  box(1.9, 0.7, 1.9, hair, 0, 6.55, 0, g);
-  box(1.9, 0.35, 0.3, 0xffffff, 0, 6.05, -0.95, g); // headband
-  box(0.45, 1.7, 0.5, skin, -1.1, 3.7, 0, g);
-  const arm = new THREE.Group(); arm.position.set(1.1, 4.4, 0); g.add(arm);
+  head.position.set(0, 5.75, 0); bg.add(head);
+  box(1.9, 0.7, 1.9, hair, 0, 6.55, 0, bg);
+  box(1.9, 0.35, 0.3, 0xffffff, 0, 6.05, -0.95, bg); // headband
+  box(0.45, 1.7, 0.5, skin, -1.1, 3.7, 0, bg);
+  const arm = new THREE.Group(); arm.position.set(1.1, 4.4, 0); bg.add(arm);
   box(0.45, 1.6, 0.5, skin, 0, -0.7, 0, arm);
   box(1.5, 1.9, 0.2, 0x1b1030, 0, -2.3, 0, arm);
   box(1.2, 1.5, 0.24, 0xffd21e, 0, -2.3, 0, arm);
@@ -93,9 +101,88 @@ function makeFigure(shirt: number, shorts: number, skin: number, hair: number, f
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.04; g.add(shadow);
   g.rotation.y = facing > 0 ? 0 : Math.PI;
   scene.add(g);
-  return { g, arm, glow };
+  return { g, blocks: bg, arm, glow, rig: null };
 }
 const figs = [makeFigure(0xf4f4ff, 0x5b21b6, 0xd99a5b, 0xd8a531, 1), makeFigure(0xff3d9a, 0x12061f, 0xc98850, 0x4a2a14, -1)];
+
+const MODEL_HEIGHT_FT = 6.3, HEAD_SCALE = 1.35;
+const TINTS = [0xffffff, 0xffa6cf]; // the opponent is tinted until there is a second character
+const useModel = !params.has('blocks');
+if (useModel) new GLTFLoader().load(`${import.meta.env.BASE_URL}models/player.glb`, (gltf) => {
+  const size = new THREE.Box3().setFromObject(gltf.scene).getSize(new THREE.Vector3());
+  figs.forEach((f, i) => {
+    const m = cloneSkinned(gltf.scene) as THREE.Object3D;
+    m.updateMatrixWorld(true);
+    const bones: Record<string, BoneRef> = {};
+    m.traverse((o) => {
+      const mesh = o as THREE.SkinnedMesh;
+      if (mesh.isMesh) {
+        const src = mesh.material as THREE.MeshStandardMaterial;
+        const mt = src.clone();
+        mt.metalnessMap = null; mt.metalness = 0; mt.roughnessMap = null; mt.roughness = 1;
+        mt.color.set(TINTS[i]);
+        mesh.material = mt;
+        mesh.frustumCulled = false;
+      }
+      const bone = o as THREE.Bone;
+      if (bone.isBone) {
+        const restWorld = bone.getWorldQuaternion(new THREE.Quaternion());
+        bones[bone.name] = { bone, restLocal: bone.quaternion.clone(), restWorld, restWorldInv: restWorld.clone().invert() };
+      }
+    });
+    const holder = new THREE.Group();
+    holder.add(m);
+    holder.scale.setScalar(MODEL_HEIGHT_FT / size.y);
+    holder.rotation.y = Math.PI; // the model faces +Z; the figure group's front is -Z
+    f.g.add(holder);
+    f.blocks.visible = false;
+    bones.Head?.bone.scale.setScalar(HEAD_SCALE);
+    const paddle = new THREE.Group();
+    box(1.25, 1.6, 0.14, 0x1b1030, 0, 0.95, 0, paddle);
+    box(1.0, 1.3, 0.18, 0xffd21e, 0, 0.95, 0, paddle);
+    box(0.22, 0.6, 0.2, 0x1b1030, 0, 0, 0, paddle);
+    paddle.scale.setScalar(0.8);
+    scene.add(paddle);
+    f.rig = { bones, paddle, sw: 0, phase: i * 1.7 };
+  });
+}, undefined, () => { /* keep the block figures */ });
+
+const _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+// Rotate a bone by angles given in the model's own axes (x right-to-left, y up, z forward),
+// applied to the rest pose in the order x, then z, then y.
+function pose(rig: Rig, name: string, x: number, y: number, z: number): void {
+  const b = rig.bones[name];
+  if (!b) return;
+  _q.setFromEuler(_e.set(x, y, z, 'YZX'));
+  b.bone.quaternion.copy(b.restLocal).multiply(b.restWorldInv).multiply(_q).multiply(b.restWorld);
+}
+
+function animateRig(f: Figure, rig: Rig, speed: number, swingTarget: number, dt: number): void {
+  const a = Math.min(1, speed / 11);
+  rig.phase += dt * (6 + 9 * a);
+  rig.sw += (swingTarget - rig.sw) * Math.min(1, dt * 22);
+  const s = Math.sin(rig.phase), c = Math.cos(rig.phase), sw = rig.sw;
+  pose(rig, 'Spine', 0.22 + 0.1 * a, sw * 0.45, 0);
+  pose(rig, 'LeftUpLeg', -0.28 - s * 0.75 * a, 0, 0.06);
+  pose(rig, 'RightUpLeg', -0.28 + s * 0.75 * a, 0, -0.06);
+  pose(rig, 'LeftLeg', 0.5 + Math.max(0, c) * 0.9 * a, 0, 0);
+  pose(rig, 'RightLeg', 0.5 + Math.max(0, -c) * 0.9 * a, 0, 0);
+  // The rest pose is an A-pose (arms about 50 degrees below level), so small
+  // sideways angles bring them in; x swings them forward (negative) and back.
+  pose(rig, 'LeftArm', s * 0.6 * a, 0, -0.45);
+  pose(rig, 'LeftForeArm', -0.6, 0, 0);
+  // Paddle arm: held ready in front, pulled back while a swing is armed, whipped through on contact.
+  pose(rig, 'RightArm', -0.35 - sw * 1.15 - s * 0.25 * a, 0, 0.4 - Math.abs(sw) * 0.3);
+  pose(rig, 'RightForeArm', -0.9 + Math.max(0, sw) * 0.6, 0, 0);
+  f.g.updateMatrixWorld(true);
+  const hand = rig.bones.RightHand, fore = rig.bones.RightForeArm;
+  if (hand && fore) {
+    hand.bone.getWorldPosition(_v1); fore.bone.getWorldPosition(_v2);
+    _v2.subVectors(_v1, _v2).normalize();
+    rig.paddle.position.copy(_v1);
+    rig.paddle.quaternion.setFromUnitVectors(_up, _v2);
+  }
+}
 
 const ball = new THREE.Mesh(new THREE.SphereGeometry(0.34, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfff23a }));
 scene.add(ball);
@@ -119,6 +206,9 @@ function resize(): void {
 }
 window.addEventListener('resize', resize);
 resize();
+// Debug: ?closeup=front|back puts the camera next to the near player at the serve position.
+const closeup = params.get('closeup');
+if (closeup) { camera.position.set(closeup === 'back' ? 1 : 12, 6, closeup === 'back' ? 36 : 13); camera.lookAt(5, 3.4, 23.2); }
 
 // ---------- Input ----------
 const keys = new Set<string>();
@@ -266,9 +356,15 @@ function draw(dt: number): void {
     f.g.position.set(p.x, 0, -p.y);
     const moving = Math.hypot(p.vx, p.vy) > 1;
     f.g.position.y = moving ? Math.abs(Math.sin(time * 16 + i)) * 0.25 : 0;
-    // Paddle arm: cocked while a swing is armed, whips through on contact.
-    const target = p.swingAnim > 0 ? -2.4 * (p.swingAnim / 0.25) + 0.6 : p.swing ? 1.1 : 0.15;
-    f.arm.rotation.x += (target - f.arm.rotation.x) * Math.min(1, dt * 25);
+    if (f.rig) {
+      f.g.position.y = 0;
+      const swingTarget = p.swingAnim > 0 ? p.swingAnim / 0.25 : p.swing ? -1 : 0;
+      animateRig(f, f.rig, Math.hypot(p.vx, p.vy), swingTarget, dt);
+    } else {
+      // Block figure: arm cocked while a swing is armed, whips through on contact.
+      const target = p.swingAnim > 0 ? -2.4 * (p.swingAnim / 0.25) + 0.6 : p.swing ? 1.1 : 0.15;
+      f.arm.rotation.x += (target - f.arm.rotation.x) * Math.min(1, dt * 25);
+    }
     (f.glow.material as THREE.MeshBasicMaterial).opacity = p.swing ? 0.35 + 0.5 * Math.min(1, p.swing.held / 0.8) : 0;
     f.g.rotation.z = -sideOf(i) * p.vx * 0.008;
   }

@@ -23,6 +23,7 @@ Newest first. Approved by the creative director unless marked open.
 | Double-bounce assist | The engine waits for the bounce instead of letting the player fault on the return or third shot | Avoids accidental faults for new players. Can be switched off |
 | React not yet added | Phase 1 has one small menu built with plain DOM | No need for the dependency until career screens exist |
 | Serve | One button press, no timing meter yet | Keeps Phase 1 small; a meter can follow if wanted |
+| Trial character | A Meshy-generated rigged model supplied by the creative director is loaded for both players (opponent tinted), head scaled 1.35 times | To judge the look in the game. Whether Meshy is the art source for opponents, and how created players get modular parts, is still open |
 
 ## Open
 

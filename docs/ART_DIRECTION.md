@@ -13,7 +13,7 @@ Palette taken from the key art: sunset purple and magenta, gold, court blue, kit
 
 ## Phase 1 state
 
-Everything in the match is a placeholder built from boxes and spheres in code. See [ASSETS.md](ASSETS.md) for what exists and its status.
+The court, stands and paddle are placeholders built in code. Players use a trial character model (v0.1.2): the head is scaled up 1.35 times for the arcade look, and movement is posed in code because the model ships without animation clips. Proper animation clips (idle, run, forehand, backhand, serve, smash, celebrate) would look better and are the main thing missing. See [ASSETS.md](ASSETS.md) for what exists and its status.
 
 ## Open
 

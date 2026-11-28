@@ -2,6 +2,25 @@
   "_howto": "Newest first. Add an entry at the top of notes each time an update ships; keep version in step with package.json and docs/CHANGELOG.md. tag: new | improved | fixed. roadmap status: done | now | next.",
   "notes": [
     {
+      "version": "0.1.2",
+      "date": "2026-11-27",
+      "title": "First character on court",
+      "items": [
+        {
+          "tag": "new",
+          "text": "A trial character model replaces the block figures: big head, headband, teal kit. The opponent is the same model tinted pink for now."
+        },
+        {
+          "tag": "new",
+          "text": "Running, ready stance and the paddle swing are posed in code, because the model has a skeleton but no animations yet."
+        },
+        {
+          "tag": "improved",
+          "text": "Add ?blocks to the game address to see the old block figures."
+        }
+      ]
+    },
+    {
       "version": "0.1.1",
       "date": "2026-11-27",
       "title": "The site now builds itself",
