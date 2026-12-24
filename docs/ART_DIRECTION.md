@@ -11,9 +11,11 @@ Target: an arcade sports game that could have existed around 1999 to 2001.
 
 Palette taken from the key art: sunset purple and magenta, gold, court blue, kitchen purple, grass green.
 
-## Phase 1 state
+## Current state (v0.2.0)
 
-The court, stands and paddle are placeholders built in code. Players use a trial character model (v0.1.2): the head is scaled up 1.35 times for the arcade look, and movement is posed in code because the model ships without animation clips. Proper animation clips (idle, run, forehand, backhand, serve, smash, celebrate) would look better and are the main thing missing. See [ASSETS.md](ASSETS.md) for what exists and its status.
+- **Venue:** built in code in the key-art palette: sunset sky, floodlit stadium, crowd on three sides, sponsor boards, palms, skyline.
+- **Players:** two Meshy-generated characters, reduced and rigged by script. They are realistically proportioned, which is a step away from the exaggerated arcade look in the brief; the head is scaled up 1.22 times and the figures stand 7 feet tall to compensate. Whether to push further toward caricature is open.
+- **Movement:** generated in code from the engine's state, eased with springs. It replaces hand-made animation clips and can be swapped for clips later.
 
 ## Open
 

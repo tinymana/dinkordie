@@ -2,6 +2,15 @@
 
 Keep in step with `package.json` and `site/devnotes.json`.
 
+## 0.2.0 (2026-12-24)
+
+- Venue rebuilt in code (`src/game/venue.ts`): sky, lighting, court and run-off, net, sponsor boards, three stands with an instanced crowd, floodlights, palms, skyline.
+- Characters (`src/game/characters.ts`): two new models (`man.glb`, `woman.glb`), each reduced from a 600k to 900k triangle source to 7,000 triangles with a rebaked texture and a 16-bone skeleton fitted by script. The earlier trial model and the block figures are removed.
+- Animation is generated from engine state with spring-eased joints: ready stance, stride and shuffle from real velocity, head tracking, split-step, forehand, backhand, overhead and serve swings, win and lose reactions.
+- First-place medal model shown when the player wins. Ball trail. Camera changed to a 20 degree lens from further back. Internal resolution raised from about 360 to about 480 lines.
+- Asset pipeline scripts: `scripts/lowpoly.py`, `scripts/rig.py`, `scripts/static_glb.py`.
+- Debug: `?force=` holds a pose, `?closeup=front|back|side`, `?freeze=`.
+
 ## 0.1.2 (2026-11-27)
 
 - Trial character model (`public/models/player.glb`, 5,167 triangles, 24 bones) loaded in place of the block figures, with code-driven run, ready and swing poses and a paddle attached to the right hand. Block figures remain as the fallback and behind `?blocks`.

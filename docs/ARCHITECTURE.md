@@ -33,7 +33,7 @@ Presentation may import the engine. The engine never imports presentation.
 
 ```
 src/engine/   ball.ts court.ts shots.ts match.ts cpu.ts rng.ts
-src/game/     main.ts sound.ts game.css      (Phase 1 presentation)
+src/game/     main.ts venue.ts characters.ts sound.ts game.css
 tests/        engine tests (Vitest)
 site/         landing and version-tracking site (static)
 scripts/      build helpers, balance report (sim.ts)

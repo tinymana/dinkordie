@@ -2,6 +2,33 @@
   "_howto": "Newest first. Add an entry at the top of notes each time an update ships; keep version in step with package.json and docs/CHANGELOG.md. tag: new | improved | fixed. roadmap status: done | now | next.",
   "notes": [
     {
+      "version": "0.2.0",
+      "date": "2026-12-24",
+      "title": "New stadium, new players, real movement",
+      "items": [
+        {
+          "tag": "new",
+          "text": "A proper stadium: sunset sky, floodlights, packed stands on three sides, sponsor boards, palms and a skyline."
+        },
+        {
+          "tag": "new",
+          "text": "Two new characters replace the old model. You play the man in white; your opponent is the woman in white."
+        },
+        {
+          "tag": "improved",
+          "text": "Movement is no longer stiff. Players crouch in a ready stance, stride and shuffle with their real speed, watch the ball, split-step when you hit, and swing forehands, backhands, overheads and serves with a wind-up and follow-through."
+        },
+        {
+          "tag": "new",
+          "text": "Winners pump a fist; losers drop their head. Win the game and you get the first-place medal."
+        },
+        {
+          "tag": "improved",
+          "text": "A longer camera lens keeps the far player a readable size, the picture is sharper, and fast balls leave a trail."
+        }
+      ]
+    },
+    {
       "version": "0.1.2",
       "date": "2026-11-27",
       "title": "First character on court",

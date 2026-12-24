@@ -23,7 +23,9 @@ Newest first. Approved by the creative director unless marked open.
 | Double-bounce assist | The engine waits for the bounce instead of letting the player fault on the return or third shot | Avoids accidental faults for new players. Can be switched off |
 | React not yet added | Phase 1 has one small menu built with plain DOM | No need for the dependency until career screens exist |
 | Serve | One button press, no timing meter yet | Keeps Phase 1 small; a meter can follow if wanted |
-| Trial character | A Meshy-generated rigged model supplied by the creative director is loaded for both players (opponent tinted), head scaled 1.35 times | To judge the look in the game. Whether Meshy is the art source for opponents, and how created players get modular parts, is still open |
+| Characters (2026-12-24) | The first trial model was removed at the creative director's request (stiff movement). Two new supplied models were reduced and rigged by script and animated in code | The supplied files had no skeleton or animation. Asked how to rig them; no answer given, so this was done as a best effort and is open to change |
+| Court (2026-12-24) | The supplied padel court was not used; a new stadium was built in code | Creative director: "make me a better court" |
+| Camera (2026-12-24) | 20 degree lens from further back; about 480 lines internal resolution | Keeps the far player readable and shows the new characters |
 
 ## Open
 

@@ -2,7 +2,7 @@
 
 **Rule the Kitchen.** A retro arcade pickleball game by Tiny Mana Studios: real pickleball, ridiculous arcade personality, endless competitive progression.
 
-Status: **Phase 1 prototype (v0.1.0).** One singles court against a CPU opponent, with placeholder block figures and sounds.
+Status: **Phase 1 prototype (v0.2.0).** One singles match against a CPU opponent in a full stadium, with two characters animated in code and placeholder sounds.
 
 ## Run it
 
