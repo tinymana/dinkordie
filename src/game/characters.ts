@@ -1,10 +1,10 @@
-// Player characters. The models carry a simple skeleton but no animation
-// clips, so all movement is generated here from the engine's state: a gait
+// Player characters. The figures are built in code (looks.ts) and have no
+// animation clips; all movement is generated here from the engine's state: a gait
 // driven by real velocity, a ready stance, forehand, backhand, overhead and
 // serve swings, a split-step, and reactions to winning or losing a rally.
 // Every joint angle is eased with a spring so nothing snaps.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { Look, MODEL_HEIGHT, buildCharacter, buildPaddle } from './looks';
 
 export interface CharFrame {
   x: number; y: number; vx: number; vy: number; // engine court coordinates, feet
@@ -17,7 +17,6 @@ export interface CharFrame {
 }
 
 type Swing = 'forehand' | 'backhand' | 'overhead' | 'serve';
-const HEIGHT_FT = 7, HEAD_SCALE = 1.22;
 // Pose channels, all in radians except hipY (metres in model space).
 const CH = ['hipY', 'hipRoll', 'spineX', 'spineZ', 'chestY', 'headX', 'headY',
   'lThighX', 'lThighZ', 'lKnee', 'rThighX', 'rThighZ', 'rKnee',
@@ -28,7 +27,8 @@ const zero = (): Pose => Object.fromEntries(CH.map((c) => [c, 0])) as Pose;
 
 export class Character {
   readonly group = new THREE.Group();
-  private bones: Record<string, THREE.Bone> = {};
+  private bones: Record<string, THREE.Object3D> = {};
+  private holder: THREE.Group | null = null;
   private rest: Record<string, THREE.Vector3> = {};
   private armRest = 0; // how far below level the arms hang in the model's rest pose
   private elbowAxis = { L: new THREE.Vector3(0, -1, 0), R: new THREE.Vector3(0, 1, 0) }; // hinge that bends the forearm forward
@@ -38,57 +38,43 @@ export class Character {
   private shadow: THREE.Mesh;
   ready = false;
 
-  constructor(url: string, private facing: number) {
+  constructor(look: Look, private facing: number) {
     this.shadow = new THREE.Mesh(new THREE.CircleGeometry(1.7, 18), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false }));
     this.shadow.rotation.x = -Math.PI / 2; this.shadow.position.y = 0.045;
     this.group.add(this.shadow);
-    new GLTFLoader().load(url, (gltf) => this.attach(gltf.scene));
+    this.setLook(look);
   }
 
-  private attach(model: THREE.Object3D): void {
-    const size = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3());
-    model.traverse((o) => {
-      const mesh = o as THREE.SkinnedMesh;
-      if (mesh.isMesh) { mesh.frustumCulled = false; (mesh.material as THREE.MeshStandardMaterial).envMapIntensity = 0; }
-      const b = o as THREE.Bone;
-      if (b.isBone) { this.bones[b.name] = b; this.rest[b.name] = b.position.clone(); }
-    });
+  /** Build (or rebuild) the figure from a look. */
+  setLook(look: Look): void {
+    if (this.holder) {
+      this.group.remove(this.holder);
+      this.holder.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) m.geometry.dispose(); });
+    }
+    const built = buildCharacter(look);
+    this.bones = built.bones; this.rest = built.rest;
     const holder = new THREE.Group();
-    holder.add(model);
-    holder.scale.setScalar(HEIGHT_FT / size.y);
-    // Models face +Z. The near player looks up-court (-Z in the scene).
+    holder.add(built.root);
+    holder.scale.setScalar(look.height / MODEL_HEIGHT);
+    // Figures face +Z. The near player looks up-court (-Z in the scene).
     holder.rotation.y = this.facing > 0 ? Math.PI : 0;
     this.group.add(holder);
+    this.holder = holder;
     const fore = this.rest.LeftForeArm;
-    if (fore) this.armRest = Math.atan2(-fore.y, Math.abs(fore.x));
+    this.armRest = Math.atan2(-fore.y, Math.abs(fore.x));
     const fwdAxis = new THREE.Vector3(0, 0, 1);
     for (const [k, n] of [['L', 'LeftForeArm'], ['R', 'RightForeArm']] as const) {
-      const d = this.rest[n]?.clone().setZ(0).normalize();
-      if (d) this.elbowAxis[k].crossVectors(d, fwdAxis).normalize();
+      this.elbowAxis[k].crossVectors(this.rest[n].clone().setZ(0).normalize(), fwdAxis).normalize();
     }
-    this.bones.Head?.scale.setScalar(HEAD_SCALE);
-    this.addPaddle();
-    this.ready = true;
-  }
-
-  private addPaddle(): void {
-    const hand = this.bones.RightHand;
-    if (!hand) return;
-    // Paddle sizes are in the model's own units (metres), oversized a little so it reads from the stands.
-    const g = new THREE.Group();
-    const dark = new THREE.MeshLambertMaterial({ color: 0x15101f }), face = new THREE.MeshLambertMaterial({ color: 0xffd21e });
-    const part = (w: number, h: number, d: number, m: THREE.Material, y: number): void => { const p = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); p.position.y = y; g.add(p); };
-    part(0.045, 0.16, 0.04, dark, 0.04);
-    part(0.27, 0.36, 0.022, dark, 0.3);
-    part(0.23, 0.32, 0.03, face, 0.3);
-    // Handle runs out along the forearm; the hitting face looks forward in the rest pose.
+    // Paddle: handle runs out along the forearm; the hitting face looks forward in the rest pose.
+    const g = buildPaddle(look.paddle);
     const y = this.rest.RightHand.clone().normalize();
-    const x = new THREE.Vector3().crossVectors(y, new THREE.Vector3(0, 0, 1)).normalize();
+    const x = new THREE.Vector3().crossVectors(y, fwdAxis).normalize();
     const z = new THREE.Vector3().crossVectors(x, y);
     g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
-    g.position.copy(y).multiplyScalar(0.07);
-    g.scale.setScalar(0.88);
-    hand.add(g);
+    g.position.copy(y).multiplyScalar(0.02);
+    this.bones.RightHand.add(g);
+    this.ready = true;
   }
 
   /** The opponent just struck the ball: a small hop to get on the toes. */

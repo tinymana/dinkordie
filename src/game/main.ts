@@ -7,6 +7,7 @@ import { DT } from '../engine/court';
 import { Controller, SKILLS, STYLES, makeBrain, makeCpu } from '../engine/cpu';
 import { Input, MatchEvent, MatchState, PlayerDef, createMatch, maxSpeed, stepMatch } from '../engine/match';
 import { Character } from './characters';
+import { LOOKS } from './looks';
 import { Sound } from './sound';
 import { Venue, buildVenue } from './venue';
 
@@ -34,7 +35,7 @@ const fontReady = document.fonts?.load('40px "Jersey 15"') ?? Promise.resolve([]
 fontReady.catch(() => []).then(() => { venue = buildVenue(scene); });
 
 // Players: the near side is the player, the far side the opponent.
-const chars = [new Character(`${MODELS}man.glb`, 1), new Character(`${MODELS}woman.glb`, -1)];
+const chars = [new Character(LOOKS.hero, 1), new Character(LOOKS.banger, -1)];
 const rings = chars.map((c) => {
   scene.add(c.group);
   const ring = new THREE.Mesh(new THREE.RingGeometry(1.9, 2.4, 24), new THREE.MeshBasicMaterial({ color: 0xffd21e, transparent: true, opacity: 0, depthWrite: false }));
@@ -135,6 +136,8 @@ function start(): void {
   const me: PlayerDef = demo ? { name: NAMES.dinker, attrs: STYLES.dinker.attrs } : human;
   state = createMatch({ seed, players: [me, opp], target: choice.target });
   ctl = [demo ? makeCpu(makeBrain('dinker', choice.skill), seed + 7) : null, makeCpu(makeBrain(choice.style, choice.skill), seed + 13)];
+  chars[0].setLook(demo ? LOOKS.dinker : LOOKS.hero);
+  chars[1].setLook(LOOKS[choice.style] ?? LOOKS.banger);
   showMenu(false);
   sound.unlock();
   callout('Game on', `First to ${choice.target}, win by 2`);

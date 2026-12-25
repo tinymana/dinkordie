@@ -2,6 +2,29 @@
   "_howto": "Newest first. Add an entry at the top of notes each time an update ships; keep version in step with package.json and docs/CHANGELOG.md. tag: new | improved | fixed. roadmap status: done | now | next.",
   "notes": [
     {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "title": "Home-made characters",
+      "items": [
+        {
+          "tag": "new",
+          "text": "The players are now original characters built for the game: big heads, big hands, chunky limbs."
+        },
+        {
+          "tag": "new",
+          "text": "Each opponent has their own look. The Banger is the heavy in red with a beard, Dink Master wears pink with a visor and ponytail, and The Wall is tall in yellow and black with an afro and shades."
+        },
+        {
+          "tag": "new",
+          "text": "You play a spiky-haired blond in a white and purple kit with a headband."
+        },
+        {
+          "tag": "improved",
+          "text": "Characters are made of solid parts on joints, so nothing stretches or tears when they swing."
+        }
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-24",
       "title": "New stadium, new players, real movement",

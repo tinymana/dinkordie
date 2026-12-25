@@ -2,6 +2,13 @@
 
 Keep in step with `package.json` and `site/devnotes.json`.
 
+## 0.3.0 (2026-12-24)
+
+- Characters are now built in code (`src/game/looks.ts`) from simple shapes on a named joint hierarchy. A `Look` is plain data: skin, hair style and colour, kit colours, accessories, build, height, paddle colour.
+- Four looks: hero (the player), banger, dinker, wall. The opponent's look follows the chosen style.
+- Removed the two Meshy character models (`man.glb`, `woman.glb`) at the creative director's request. The medal model stays.
+- The animation system in `characters.ts` is unchanged and drives the new figures.
+
 ## 0.2.0 (2026-12-24)
 
 - Venue rebuilt in code (`src/game/venue.ts`): sky, lighting, court and run-off, net, sponsor boards, three stands with an instanced crowd, floodlights, palms, skyline.

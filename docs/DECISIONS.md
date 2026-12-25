@@ -23,7 +23,7 @@ Newest first. Approved by the creative director unless marked open.
 | Double-bounce assist | The engine waits for the bounce instead of letting the player fault on the return or third shot | Avoids accidental faults for new players. Can be switched off |
 | React not yet added | Phase 1 has one small menu built with plain DOM | No need for the dependency until career screens exist |
 | Serve | One button press, no timing meter yet | Keeps Phase 1 small; a meter can follow if wanted |
-| Characters (2026-12-24) | The first trial model was removed at the creative director's request (stiff movement). Two new supplied models were reduced and rigged by script and animated in code | The supplied files had no skeleton or animation. Asked how to rig them; no answer given, so this was done as a best effort and is open to change |
+| Characters (2026-12-24) | Outside models were tried twice and rejected by the creative director, who then asked for characters to be made in-house. They are now built in code (`looks.ts`) | Creative director's request |
 | Court (2026-12-24) | The supplied padel court was not used; a new stadium was built in code | Creative director: "make me a better court" |
 | Camera (2026-12-24) | 20 degree lens from further back; about 480 lines internal resolution | Keeps the far player readable and shows the new characters |
 
