@@ -236,8 +236,7 @@ function frame(now: number): void {
 }
 
 function draw(dt: number): void {
-  const excited = !!state && (state.phase === 'dead' || state.phase === 'over');
-  venue?.update(time, excited);
+  venue?.update();
   if (!state) return;
   const s = state, b = s.ball;
   for (let i = 0; i < 2; i++) {

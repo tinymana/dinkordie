@@ -39,7 +39,7 @@ export class Character {
   ready = false;
 
   constructor(look: Look, private facing: number) {
-    this.shadow = new THREE.Mesh(new THREE.CircleGeometry(1.7, 18), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false }));
+    this.shadow = new THREE.Mesh(new THREE.CircleGeometry(1.35, 18), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false }));
     this.shadow.rotation.x = -Math.PI / 2; this.shadow.position.y = 0.045;
     this.group.add(this.shadow);
     this.setLook(look);

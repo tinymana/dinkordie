@@ -2,6 +2,25 @@
   "_howto": "Newest first. Add an entry at the top of notes each time an update ships; keep version in step with package.json and docs/CHANGELOG.md. tag: new | improved | fixed. roadmap status: done | now | next.",
   "notes": [
     {
+      "version": "0.4.0",
+      "date": "2026-12-24",
+      "title": "Realistic players",
+      "items": [
+        {
+          "tag": "improved",
+          "text": "Characters rebuilt with real human proportions in the style of late-90s arcade tennis games: shaped torsos, arms and legs, polo shirts with numbers, painted faces and hair."
+        },
+        {
+          "tag": "improved",
+          "text": "The four players keep their identities: you in white and purple, The Banger in red, Dink Master in pink with a visor, The Wall in yellow with shades."
+        },
+        {
+          "tag": "improved",
+          "text": "The crowd is gone; the stands are empty for now."
+        }
+      ]
+    },
+    {
       "version": "0.3.0",
       "date": "2026-12-24",
       "title": "Home-made characters",

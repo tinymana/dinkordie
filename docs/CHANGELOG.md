@@ -2,6 +2,11 @@
 
 Keep in step with `package.json` and `site/devnotes.json`.
 
+## 0.4.0 (2026-12-24)
+
+- Characters rebuilt for realism (`looks.ts`): bodies are lofted from elliptical cross-sections with real proportions (head about one-eighth of height); face, hair and headband are painted onto the head with a canvas texture; shirts carry trim and a back number. Same joints, same animation.
+- Crowd removed from the stands at the creative director's request; rows of seats remain.
+
 ## 0.3.0 (2026-12-24)
 
 - Characters are now built in code (`src/game/looks.ts`) from simple shapes on a named joint hierarchy. A `Look` is plain data: skin, hair style and colour, kit colours, accessories, build, height, paddle colour.

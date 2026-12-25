@@ -1,10 +1,10 @@
-// The stadium: sunset sky, court, net, sponsor boards, stands with a crowd,
+// The stadium: sunset sky, court, net, sponsor boards, empty stands,
 // floodlights, palms and a city skyline. Everything is built in code.
 // Engine (x, y, z-up) maps to Three (x, z, -y): the far side of the court is -z.
 import * as THREE from 'three';
 import { COURT_HALF_L, COURT_HALF_W, KITCHEN, NET_HALF_W, NET_H_CENTER, NET_H_POST } from '../engine/court';
 
-export interface Venue { update(time: number, excited: boolean): void }
+export interface Venue { update(): void }
 
 function canvasTexture(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, pixel = true): THREE.CanvasTexture {
   const cv = document.createElement('canvas');
@@ -16,7 +16,7 @@ function canvasTexture(w: number, h: number, draw: (c: CanvasRenderingContext2D)
   return t;
 }
 
-// Small repeatable generator so the venue looks the same every time.
+// Small repeatable generator so the skyline looks the same every time.
 function rng(seed: number): () => number {
   let s = seed;
   return () => { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; return s / 0x7fffffff; };
@@ -116,46 +116,21 @@ export function buildVenue(scene: THREE.Scene): Venue {
   box(APRON_W + 0.6, BOARD_H + 0.3, 0.5, backing, 0, BOARD_H / 2, -APRON_L / 2 - 0.3);
   for (const s of [-1, 1]) box(0.5, BOARD_H + 0.3, APRON_L, backing, s * (APRON_W / 2 + 0.3), BOARD_H / 2, 0);
 
-  // ---- Stands with a crowd, on the far end and both sides ----
+  // ---- Empty stands on the far end and both sides ----
   const stepMat = lambert(0x35205f), riserMat = lambert(0x24133f);
-  const crowdColors = [0xff3d9a, 0xffd21e, 0x9be7ff, 0xffffff, 0xff8a1e, 0x8af28a, 0xc8a2ff, 0xf2f2f2].map((c) => new THREE.Color(c));
-  const skin = [0xf1c9a5, 0xd99a5b, 0xa86a3d, 0x6b4226].map((c) => new THREE.Color(c));
-  const seats: { p: THREE.Vector3; }[] = [];
-  const rand = rng(77);
+  const seatMats = [lambert(0x5b3aa6), lambert(0x6d46c2)];
   const ROWS = 9, RISE = 2.1, RUN = 3;
   const tier = (cx: number, cz: number, len: number, rotY: number): void => {
     const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = rotY; scene.add(g);
-    g.updateMatrixWorld(true);
     for (let r = 0; r < ROWS; r++) {
       box(len, RISE * (r + 1), RUN, r % 2 ? stepMat : riserMat, 0, RISE * (r + 1) / 2, -r * RUN - RUN / 2, g);
-      for (let x = -len / 2 + 1; x < len / 2 - 0.5; x += 1.55) {
-        if (rand() < 0.12) continue;
-        seats.push({ p: g.localToWorld(new THREE.Vector3(x + (rand() - 0.5) * 0.3, RISE * (r + 1), -r * RUN - RUN / 2)) });
-      }
+      box(len - 2, 0.9, 0.5, seatMats[r % 2], 0, RISE * (r + 1) + 0.45, -r * RUN - RUN + 0.5, g); // row of seat backs
     }
     box(len, 1.2, 0.4, lambert(0xffd21e), 0, RISE * ROWS + 0.6, -ROWS * RUN, g); // top rail
   };
-  scene.updateMatrixWorld(true);
   tier(0, -APRON_L / 2 - 2, 78, 0);
   tier(-APRON_W / 2 - 2, -2, 72, Math.PI / 2);
   tier(APRON_W / 2 + 2, -2, 72, -Math.PI / 2);
-  // Four interleaved groups so the crowd can bob out of step.
-  const WAVES = 4;
-  const bodyGeo = new THREE.BoxGeometry(1.05, 1.5, 0.9), headGeo = new THREE.BoxGeometry(0.72, 0.72, 0.72);
-  const waves: THREE.Group[] = [];
-  const dummy = new THREE.Object3D();
-  for (let w = 0; w < WAVES; w++) {
-    const mine = seats.filter((_, i) => i % WAVES === w);
-    const bodies = new THREE.InstancedMesh(bodyGeo, new THREE.MeshLambertMaterial(), mine.length);
-    const heads = new THREE.InstancedMesh(headGeo, new THREE.MeshLambertMaterial(), mine.length);
-    mine.forEach((s, i) => {
-      dummy.position.copy(s.p).setY(s.p.y + 0.75); dummy.updateMatrix(); bodies.setMatrixAt(i, dummy.matrix);
-      bodies.setColorAt(i, crowdColors[Math.floor(rand() * crowdColors.length)]);
-      dummy.position.setY(s.p.y + 1.9); dummy.updateMatrix(); heads.setMatrixAt(i, dummy.matrix);
-      heads.setColorAt(i, skin[Math.floor(rand() * skin.length)]);
-    });
-    const g = new THREE.Group(); g.add(bodies, heads); scene.add(g); waves.push(g);
-  }
 
   // ---- Scoreboard-style banner above the far stand ----
   const banner = canvasTexture(512, 128, (c) => {
@@ -217,10 +192,5 @@ export function buildVenue(scene: THREE.Scene): Venue {
   skyline.position.set(0, 50, -230);
   scene.add(skyline);
 
-  return {
-    update(time, excited) {
-      const amp = excited ? 0.55 : 0.07, speed = excited ? 15 : 2.5;
-      waves.forEach((g, i) => { g.position.y = Math.max(0, Math.sin(time * speed + i * 1.7)) * amp; });
-    },
-  };
+  return { update() { /* nothing in the venue moves at the moment */ } };
 }
